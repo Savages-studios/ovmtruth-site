@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OVM Truth — Home of Savage AI Studios</title>
+<meta name="description" content="OVM Truth is the home of Savage AI Studios — Everything Savage LLC of San Francisco. AI software, agents, and media production: Overmind, Forge, Genesis, and Sight.">
+<style>
+  :root{
+    --seafoam:#67FFD6;
+    --lavender:#C9A4FF;
+    --pink:#FF70C8;
+    --ink:#EAF2F0;
+    --ink-dim:#B9C8C4;
+    --panel:rgba(255,255,255,.045);
+    --panel-border:rgba(103,255,214,.22);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+    color:var(--ink);
+    line-height:1.65;
+    min-height:100vh;
+    background-color:#17191d;
+    /* glass gunmetal with texture: layered gradients + fine repeating grain lines */
+    background-image:
+      radial-gradient(1100px 550px at 85% -10%, rgba(201,164,255,.14), rgba(201,164,255,0) 60%),
+      radial-gradient(900px 500px at -10% 30%, rgba(103,255,214,.10), rgba(103,255,214,0) 55%),
+      radial-gradient(700px 420px at 110% 85%, rgba(255,112,200,.08), rgba(255,112,200,0) 60%),
+      repeating-linear-gradient(0deg, rgba(255,255,255,.022) 0 1px, rgba(0,0,0,0) 1px 3px),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.014) 0 1px, rgba(0,0,0,0) 1px 3px),
+      linear-gradient(160deg, #23262c 0%, #17191d 45%, #101215 100%);
+    background-attachment:fixed;
+  }
+  a{color:var(--seafoam)}
+  a:hover,a:focus{color:var(--pink)}
+  a:focus-visible{outline:3px solid var(--lavender);outline-offset:3px;border-radius:2px}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 1.25rem}
+  .skip{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+  .skip:focus{position:static;width:auto;height:auto;display:inline-block;padding:.5rem 1rem;background:#000;color:var(--seafoam)}
+
+  header.site{padding:1.1rem 0 .4rem}
+  .masthead{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.1rem}
+  .wordmark{font-size:1.45rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);text-decoration:none}
+  .wordmark .truth{color:var(--seafoam)}
+  .tagline{color:var(--ink-dim);font-size:.98rem}
+  nav.site-nav{margin-top:.65rem}
+  nav.site-nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem 1.4rem}
+  nav.site-nav a{text-decoration:none;font-weight:600;letter-spacing:.04em}
+  nav.site-nav a:hover,nav.site-nav a:focus{text-decoration:underline}
+
+  .hero{padding:3.2rem 0 2.4rem}
+  .kicker{color:var(--pink);font-weight:700;letter-spacing:.22em;text-transform:uppercase;font-size:.82rem;margin-bottom:1rem}
+  h1{font-size:clamp(2.1rem,5.4vw,3.4rem);line-height:1.12;font-weight:800;max-width:16em}
+  h1 .accent{color:var(--seafoam)}
+  .lede{margin-top:1.25rem;font-size:1.14rem;color:var(--ink-dim);max-width:44em}
+  .lede strong{color:var(--ink)}
+
+  .stats{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin:2.2rem 0 .4rem}
+  .stats li{background:var(--panel);border:1px solid var(--panel-border);border-radius:12px;padding:1.05rem 1.15rem;backdrop-filter:blur(6px)}
+  .stats .num{display:block;font-size:1.85rem;font-weight:800;color:var(--seafoam);line-height:1.1}
+  .stats .lbl{display:block;margin-top:.3rem;color:var(--ink-dim);font-size:.95rem}
+
+  section{padding:2.1rem 0 .6rem}
+  h2{font-size:1.55rem;font-weight:800;letter-spacing:.02em;margin-bottom:.9rem}
+  h2 .bar{color:var(--lavender)}
+  section p{color:var(--ink-dim);max-width:46em;margin-bottom:1rem}
+  section p strong{color:var(--ink)}
+
+  .cards{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;margin-top:.4rem}
+  .cards li{background:var(--panel);border:1px solid rgba(201,164,255,.25);border-radius:12px;padding:1.2rem 1.25rem;backdrop-filter:blur(6px)}
+  .cards h3{font-size:1.18rem;color:var(--seafoam);margin-bottom:.45rem}
+  .cards li:nth-child(even) h3{color:var(--lavender)}
+  .cards p{color:var(--ink-dim);font-size:.99rem;margin:0;max-width:none}
+
+  .contact{background:var(--panel);border:1px solid var(--panel-border);border-radius:14px;padding:1.5rem 1.6rem;margin:1rem 0 .5rem;backdrop-filter:blur(6px)}
+  .contact ul{list-style:none;display:flex;flex-wrap:wrap;gap:.6rem 2.2rem;margin-top:.4rem}
+  .contact li{font-size:1.05rem}
+  .contact .kind{display:block;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--pink);font-weight:700}
+
+  footer.site{margin-top:3rem;padding:1.6rem 0 2.4rem;border-top:1px solid rgba(255,255,255,.09);color:var(--ink-dim);font-size:.94rem}
+  footer.site p{margin-bottom:.35rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="wrap">
+    <div class="masthead">
+      <a class="wordmark" href="https://ovmtruth.com/" aria-label="OVM Truth — home">OVM <span class="truth">Truth</span></a>
+      <p class="tagline">Home of Savage AI Studios · San Francisco</p>
+    </div>
+    <nav class="site-nav" aria-label="Sections">
+      <ul>
+        <li><a href="#work">The Work</a></li>
+        <li><a href="#systems">Systems</a></li>
+        <li><a href="#builder">The Builder</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+    <div class="hero">
+      <p class="kicker">Savage AI Studios</p>
+      <h1>AI software, agents, and media — <span class="accent">built by one person, shipped for real.</span></h1>
+      <p class="lede">OVM Truth is the home of <strong>Savage AI Studios</strong>, the studio name of Everything Savage LLC, based in San Francisco. The studio designs and ships AI software, autonomous agents, and media productions — including <strong>81 live actors on the Apify platform</strong> and a software estate of <strong>27 repositories and more than 150 projects</strong>, built in about a year.</p>
+      <ul class="stats" aria-label="Studio at a glance">
+        <li><span class="num">81</span><span class="lbl">live actors published on Apify</span></li>
+        <li><span class="num">27</span><span class="lbl">repositories in the studio estate</span></li>
+        <li><span class="num">150+</span><span class="lbl">projects built in about a year</span></li>
+        <li><span class="num">1</span><span class="lbl">builder — design, code, and production</span></li>
+      </ul>
+    </div>
+
+    <section id="work" aria-labelledby="work-h">
+      <h2 id="work-h"><span class="bar" aria-hidden="true">/</span> The Work</h2>
+      <p>The studio's output falls into three lines. <strong>AI software and agents</strong> — production systems published as products, including the 81 live Apify actors and a set of named in-house systems. <strong>Media production</strong> — AI-assisted audio and video work produced through the studio's own generation and quality-control pipelines. <strong>Accessibility technology</strong> — tools built from lived experience, led by Coding Blind and Sight.</p>
+      <p><strong>Coding Blind</strong> is the studio's accessibility-first coding education program for blind and low-vision builders: a master class in working as a blind developer, with an AI assistant at each student's side. <strong>Sight</strong> is that assistant — a new type of AI built specifically for blind and low-vision people, designed to work beside its user as they learn, build, perform, and produce.</p>
+    </section>
+
+    <section id="systems" aria-labelledby="systems-h">
+      <h2 id="systems-h"><span class="bar" aria-hidden="true">/</span> Systems</h2>
+      <ul class="cards">
+        <li>
+          <h3>Overmind</h3>
+          <p>The studio's flagship product family — the top of an estate of AI systems for building, checking, and shipping software.</p>
+        </li>
+        <li>
+          <h3>Forge</h3>
+          <p>The studio's model-training system: a full training harness that teaches AI models new capabilities on a fraction of a frontier lab's budget.</p>
+        </li>
+        <li>
+          <h3>Genesis</h3>
+          <p>The studio's photorealistic generation system, built to work as one production harness with Forge and the studio's video pipeline.</p>
+        </li>
+        <li>
+          <h3>Sight</h3>
+          <p>An AI assistant being built specifically for blind and low-vision people — state-of-the-art tooling and scaffolding, designed to stay with its user after the lesson ends.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="builder" aria-labelledby="builder-h">
+      <h2 id="builder-h"><span class="bar" aria-hidden="true">/</span> The Builder</h2>
+      <p>Savage AI Studios is the work of <strong>Nick Savage</strong> — a blind solo builder in San Francisco. Working alone, he built the studio's entire portfolio — the 27-repo estate, the 150+ projects, the 81 live Apify actors, and the product families above — in about a year. The studio's accessibility work is not a sideline: it comes from building, every day, as a blind developer, and it shapes how every product here is designed.</p>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-h">
+      <h2 id="contact-h"><span class="bar" aria-hidden="true">/</span> Contact</h2>
+      <div class="contact">
+        <p>For product, partnership, and press inquiries, reach the studio directly:</p>
+        <ul>
+          <li><span class="kind">Email</span><a href="mailto:sa6ag9@ovmtruth.com">sa6ag9@ovmtruth.com</a></li>
+          <li><span class="kind">Business phone</span><a href="tel:+15105440892">(510) 544-0892</a></li>
+          <li><span class="kind">Studio site</span><a href="https://savageaistudios.com">savageaistudios.com</a></li>
+        </ul>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p><strong>OVM Truth</strong> — home of Savage AI Studios.</p>
+    <p>Everything Savage LLC, DBA Savage AI Studios · San Francisco, California</p>
+  </div>
+</footer>
+
+</body>
+</html>
