@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OVM Truth — Home of Savage AI Studios</title>
-<meta name="description" content="OVM Truth is the home of Savage AI Studios — Everything Savage LLC of San Francisco. AI software, agents, and media production: Overmind, Forge, Genesis, and Sight.">
+<meta name="description" content="OVM Truth is the home of Savage AI Studios, a sole proprietorship based in San Francisco. AI software, agents, and media production: Overmind, Forge, Genesis, and Sight.">
 <style>
   :root{
     --seafoam:#67FFD6;
@@ -81,6 +81,80 @@
 
   footer.site{margin-top:3rem;padding:1.6rem 0 2.4rem;border-top:1px solid rgba(255,255,255,.09);color:var(--ink-dim);font-size:.94rem}
   footer.site p{margin-bottom:.35rem}
+
+  /* Motion — Motion Law: every page has motion and life, in the page's own idiom.
+     CSS only, no libraries, no JavaScript. Content is never hidden by default:
+     entrance animations settle to the natural state, and scroll reveals are
+     progressive enhancement inside @supports so unsupported browsers simply
+     show the page as it always was. */
+  @keyframes rise-in{
+    from{opacity:0;transform:translateY(18px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+  @keyframes glow-drift{
+    from{transform:translate3d(-4%,-2%,0) scale(1);opacity:.55}
+    to{transform:translate3d(5%,4%,0) scale(1.12);opacity:.9}
+  }
+  @keyframes reveal-up{
+    from{opacity:0;transform:translateY(26px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+
+  /* Ambient life: a slow seafoam glow breathing behind the hero */
+  .hero{position:relative;isolation:isolate}
+  .hero::before{
+    content:"";position:absolute;inset:-3rem -12% auto -12%;height:26rem;z-index:-1;
+    pointer-events:none;border-radius:50%;
+    background:radial-gradient(closest-side, rgba(103,255,214,.13), rgba(201,164,255,.07) 55%, rgba(103,255,214,0) 72%);
+    animation:glow-drift 13s ease-in-out infinite alternate;
+  }
+
+  /* Entrance: masthead and hero rise in, staggered */
+  header.site{animation:rise-in .7s cubic-bezier(.22,.8,.32,1) both}
+  .hero .kicker{animation:rise-in .7s cubic-bezier(.22,.8,.32,1) .08s both}
+  .hero h1{animation:rise-in .8s cubic-bezier(.22,.8,.32,1) .16s both}
+  .hero .lede{animation:rise-in .8s cubic-bezier(.22,.8,.32,1) .26s both}
+  .hero .stats li{animation:rise-in .7s cubic-bezier(.22,.8,.32,1) both}
+  .hero .stats li:nth-child(1){animation-delay:.36s}
+  .hero .stats li:nth-child(2){animation-delay:.46s}
+  .hero .stats li:nth-child(3){animation-delay:.56s}
+  .hero .stats li:nth-child(4){animation-delay:.66s}
+
+  /* Hover life: links ease, panels lift and light up */
+  a{transition:color .25s ease}
+  .wordmark .truth{transition:color .3s ease,text-shadow .3s ease}
+  .wordmark:hover .truth,.wordmark:focus .truth{text-shadow:0 0 18px rgba(103,255,214,.55)}
+  nav.site-nav a{transition:color .25s ease}
+  .stats li,.cards li,.contact{
+    transition:transform .35s cubic-bezier(.22,.8,.32,1),border-color .35s ease,box-shadow .35s ease,background-color .35s ease;
+  }
+  .stats li:hover,.cards li:hover{
+    transform:translateY(-4px);
+    border-color:rgba(103,255,214,.5);
+    box-shadow:0 14px 34px rgba(0,0,0,.38),0 0 0 1px rgba(103,255,214,.12),0 6px 22px rgba(103,255,214,.08);
+  }
+  .contact:hover{border-color:rgba(103,255,214,.45);box-shadow:0 14px 34px rgba(0,0,0,.35)}
+
+  /* Scroll reveals where the platform supports scroll-driven animation */
+  @supports (animation-timeline: view()){
+    section,.contact{
+      animation:reveal-up linear both;
+      animation-timeline:view();
+      animation-range:entry 0% entry 55%;
+    }
+  }
+
+  /* Reduced motion: everything settles instantly, ambient motion stops */
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{
+      animation-duration:.01ms !important;
+      animation-delay:0s !important;
+      animation-iteration-count:1 !important;
+      transition-duration:.01ms !important;
+    }
+    .stats li:hover,.cards li:hover{transform:none}
+  }
 </style>
 </head>
 <body>
@@ -109,7 +183,7 @@
     <div class="hero">
       <p class="kicker">Savage AI Studios</p>
       <h1>AI software, agents, and media — <span class="accent">built by one person, shipped for real.</span></h1>
-      <p class="lede">OVM Truth is the home of <strong>Savage AI Studios</strong>, the studio name of Everything Savage LLC, based in San Francisco. The studio designs and ships AI software, autonomous agents, and media productions — including <strong>81 live actors on the Apify platform</strong> and a software estate of <strong>27 repositories and more than 150 projects</strong>, built in about a year.</p>
+      <p class="lede">OVM Truth is the home of <strong>Savage AI Studios</strong>, a sole proprietorship based in San Francisco. The studio designs and ships AI software, autonomous agents, and media productions — including <strong>81 live actors on the Apify platform</strong> and a software estate of <strong>27 repositories and more than 150 projects</strong>, built in about a year.</p>
       <ul class="stats" aria-label="Studio at a glance">
         <li><span class="num">81</span><span class="lbl">live actors published on Apify</span></li>
         <li><span class="num">27</span><span class="lbl">repositories in the studio estate</span></li>
@@ -169,7 +243,7 @@
 <footer class="site">
   <div class="wrap">
     <p><strong>OVM Truth</strong> — home of Savage AI Studios.</p>
-    <p>Everything Savage LLC, DBA Savage AI Studios · San Francisco, California</p>
+    <p>Savage AI Studios, a sole proprietorship · San Francisco, California</p>
   </div>
 </footer>
 
